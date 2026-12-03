@@ -1,0 +1,48 @@
+@media (max-width: 640px) {
+  .enq {
+    background: linear-gradient(
+      var(--warm) 0,
+      var(--warm) 62%,
+      var(--obs) 100%
+    );
+    color: var(--obs);
+    padding: var(--section-pad-y) 0 clamp(6rem, 14vw, 12rem);
+  }
+
+  .enq h2 {
+    font-weight: 800;
+    font-size: clamp(2.2rem, 6.4vw, 6.2rem);
+    max-width: 15ch;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  .enq p {
+    max-width: 44ch;
+    color: #44474b;
+    margin-bottom: 2.2rem;
+  }
+
+  .enq .btn {
+    border-color: var(--obs);
+  }
+
+  .enq .btn.fill {
+    background: var(--obs);
+    color: var(--white);
+  }
+
+  .enq .btn.fill:hover {
+    background: var(--graph);
+  }
+
+  .enq .btn.line:hover {
+    background: var(--obs);
+    color: var(--white);
+  }
+
+  .enq .ctas .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}

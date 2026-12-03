@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detailed by HH | Professional Car Detailing, UK</title>
+<meta name="description" content="Detailed by HH is a founder-led professional car detailing brand in the UK. Fully insured. Precision. Perfection. Protection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--obs:#08090B;--plat:#BFC3C8;--warm:#F4F3F0;--graph:#25272A;--cool:#D9DADD;--white:#FFFFFF;
+--h:'Manrope','Helvetica Neue',Arial,sans-serif;--b:'Inter','Helvetica Neue',Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:var(--b);background:var(--obs);color:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--plat);outline-offset:3px}
+h1,h2,h3{font-family:var(--h);text-transform:uppercase;line-height:.95}
+.lbl{font-family:var(--b);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--plat)}
+.wrap{padding:0 clamp(1.25rem,5vw,5rem)}
+/* media slots: replace with real Instagram photos/videos */
+.ph{position:relative;overflow:hidden;background:linear-gradient(160deg,#2c2f33,#0d0e10 70%);margin:0}
+.ph::after{content:attr(data-slot);position:absolute;left:.9rem;bottom:.8rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(191,195,200,.55)}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img,.ph:hover video{transform:scale(1.04)}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(1rem + env(safe-area-inset-top,0px)) clamp(1.25rem,5vw,5rem) 1rem;mix-blend-mode:normal;background:linear-gradient(var(--obs),rgba(8,9,11,0))}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:var(--h);font-weight:800;letter-spacing:.14em;font-size:.8rem}
+.mono{width:2.4rem;height:2.4rem;border:1px solid var(--plat);border-radius:50%;display:grid;place-items:center;font-size:.72rem;letter-spacing:.04em;background:var(--obs)}
+nav ul{display:flex;gap:2rem;list-style:none;padding:0}
+nav a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;transition:color .3s}
+nav ul a:hover{color:var(--plat)}
+.btn{display:inline-block;border:1px solid var(--plat);padding:.95rem 1.8rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn.fill{background:var(--plat);color:var(--obs)}
+.btn.fill:hover{background:var(--white)}
+.btn.line:hover{background:var(--plat);color:var(--obs)}
+.menu{display:none;background:none;border:0;color:var(--white);font:inherit;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden}
+.hero .ph{position:absolute;inset:0;background:radial-gradient(70% 60% at 68% 42%,#3a3d42 0%,#121316 55%,var(--obs) 100%)}
+.hero .ph::after{left:auto;right:clamp(1.25rem,5vw,5rem);bottom:5.5rem}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,9,11,.85) 10%,rgba(8,9,11,0) 70%),linear-gradient(0deg,var(--obs) 0,rgba(8,9,11,0) 40%)}
+.hero-in{position:relative;z-index:2;padding-bottom:clamp(3rem,8vh,6rem)}
+.hero h1{font-weight:800;font-size:clamp(2.6rem,9.2vw,9rem);letter-spacing:-.02em;max-width:11ch}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 i{display:block;font-style:normal;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span:nth-child(2) i{animation-delay:.15s}.hero h1 span:nth-child(3) i{animation-delay:.3s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.hero p{max-width:36ch;margin:2rem 0;color:var(--cool);font-weight:300;font-size:1.05rem}
+.ctas{display:flex;flex-wrap:wrap;gap:1rem}
+/* services */
+.svc{background:var(--warm);color:var(--obs);padding:clamp(5rem,12vw,10rem) 0}
+.svc .lbl{color:#5b5f64}
+.svc h2{font-weight:800;font-size:clamp(2.2rem,6vw,5.5rem);max-width:12ch;margin:1.2rem 0 clamp(3rem,7vw,6rem);letter-spacing:-.02em}
+.sg{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.5rem,3vw,3rem);align-items:start}
+.sg h3{font-weight:300;font-size:clamp(1.6rem,3.4vw,3.2rem);letter-spacing:-.01em;margin:1.1rem 0 .5rem}
+.sg p{font-size:.95rem;color:#44474b;max-width:34ch}
+.sg article{border-top:1px solid var(--plat);padding-top:1.1rem}
+.s1{grid-column:1/8}.s1 .ph{aspect-ratio:16/10}.s1 h3{font-weight:800;font-size:clamp(2rem,5vw,4.6rem)}
+.s2{grid-column:9/13;margin-top:8rem}.s2 .ph{aspect-ratio:3/4}
+.s3{grid-column:2/7}.s3 .ph{aspect-ratio:1/1}
+.s4{grid-column:8/13;margin-top:4rem;background:var(--obs);color:var(--white);padding:2rem!important;border:0!important}
+.s4 p{color:var(--cool)}
+.s4 .ph{aspect-ratio:16/9;margin-bottom:1rem}
+/* process */
+.proc{background:var(--graph);padding:clamp(5rem,12vw,10rem) 0 clamp(4rem,8vw,7rem)}
+.proc h2{font-weight:800;font-size:clamp(2.2rem,6vw,5.5rem);max-width:13ch;margin:1.2rem 0 1.5rem;letter-spacing:-.02em}
+.proc .intro{color:var(--cool);font-weight:300;max-width:42ch;margin-bottom:3rem}
+.strip{display:flex;gap:1px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(1.25rem,5vw,5rem) 1.5rem;scrollbar-width:thin;scrollbar-color:var(--plat) transparent}
+.fr{flex:0 0 clamp(250px,34vw,460px);scroll-snap-align:start;border-left:1px solid rgba(191,195,200,.35);padding-left:1.2rem;margin-right:1.2rem}
+.fr .ph{aspect-ratio:9/16}
+.fr:nth-child(even){padding-top:3.5rem}
+.fr span{display:block;margin-top:.9rem;font-family:var(--h);font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.hint{padding:0 clamp(1.25rem,5vw,5rem);margin-top:1rem;color:var(--plat);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase}
+/* work */
+.work{background:var(--white);color:var(--obs);padding:clamp(5rem,12vw,10rem) 0}
+.work .lbl{color:#5b5f64}
+.work h2{font-weight:800;font-size:clamp(2.2rem,6vw,5.5rem);margin:1.2rem 0 clamp(3rem,6vw,5rem);letter-spacing:-.02em;max-width:10ch}
+.wg{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(.8rem,2vw,2rem);align-items:end}
+.w1{grid-column:1/9}.w1 .ph{aspect-ratio:16/10}
+.w2{grid-column:9/13}.w2 .ph{aspect-ratio:3/4}
+.w3{grid-column:1/13;margin:clamp(1rem,4vw,4rem) calc(-1*clamp(1.25rem,5vw,5rem))}.w3 .ph{aspect-ratio:21/8}
+.w4{grid-column:2/6}.w4 .ph{aspect-ratio:1/1}
+.w5{grid-column:7/13}.w5 .ph{aspect-ratio:4/3}
+.wg figcaption{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#5b5f64;margin-top:.7rem}
+.ba{grid-column:1/13;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2rem}
+.ba .ph{aspect-ratio:4/3}
+.ba p{grid-column:1/3;font-size:.8rem;color:#5b5f64}
+/* about */
+.about{background:var(--obs);padding:clamp(5rem,12vw,10rem) 0;position:relative}
+.ab{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,7rem);align-items:center}
+.ab .ph{aspect-ratio:4/5}
+.about h2{font-weight:800;font-size:clamp(2rem,5.2vw,4.8rem);margin:1.2rem 0 3rem;letter-spacing:-.02em}
+.pts div{display:flex;gap:2rem;align-items:baseline;border-top:1px solid rgba(191,195,200,.3);padding:1.2rem 0}
+.pts h3{font-weight:500;font-size:1.3rem;min-width:11ch;letter-spacing:.04em}
+.pts p{color:var(--cool);font-weight:300;font-size:.95rem}
+.pts .ins{color:var(--white)}
+/* enquiry */
+.enq{background:linear-gradient(var(--warm) 0,var(--warm) 62%,var(--obs) 100%);color:var(--obs);padding:clamp(5rem,12vw,10rem) 0 clamp(6rem,14vw,12rem)}
+.enq h2{font-weight:800;font-size:clamp(2.2rem,6.4vw,6.2rem);max-width:15ch;letter-spacing:-.02em;margin-bottom:2rem}
+.enq p{max-width:44ch;color:#44474b;margin-bottom:2.2rem}
+.enq .btn{border-color:var(--obs)}
+.enq .btn.fill{background:var(--obs);color:var(--white)}
+.enq .btn.fill:hover{background:var(--graph)}
+.enq .btn.line:hover{background:var(--obs);color:var(--white)}
+footer{background:var(--obs);padding:3rem 0 2.5rem;border-top:1px solid rgba(191,195,200,.2)}
+.ft{display:flex;flex-wrap:wrap;gap:2.5rem 5rem;justify-content:space-between;align-items:flex-start}
+.ft p{color:var(--plat);font-size:.9rem;max-width:30ch;margin-top:1rem;font-weight:300}
+.ft ul{list-style:none;padding:0;display:grid;gap:.5rem;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.ft a:hover{color:var(--plat)}
+.copy{margin-top:3rem;font-size:.7rem;color:#7d8187;letter-spacing:.1em}
+/* mobile */
+@media(max-width:820px){
+nav ul{position:fixed;inset:0;background:var(--obs);flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;display:none;z-index:60}
+nav ul.open{display:flex}
+nav ul a{font-size:1.1rem}
+.menu{display:block;position:relative;z-index:70}
+.nav-cta{display:none}
+.hero::before{background:linear-gradient(0deg,var(--obs) 8%,rgba(8,9,11,.35) 70%)}
+.hero h1{font-size:clamp(2.4rem,13vw,4.4rem)}
+.ctas .btn{flex:1 1 100%;text-align:center}
+.sg>*{grid-column:1/13!important;margin-top:0!important}
+.s1 .ph,.s2 .ph{aspect-ratio:4/3}
+.fr:nth-child(even){padding-top:0}
+.w1,.w2,.w4,.w5{grid-column:1/13}.w2 .ph{aspect-ratio:4/3}
+.w3 .ph{aspect-ratio:4/3}
+.ab{grid-template-columns:1fr}.ab .ph{aspect-ratio:1/1;max-width:420px}
+.pts div{flex-direction:column;gap:.3rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 i{animation:none}.ph img,.ph video{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a href="#top" class="logo" aria-label="Detailed by HH home"><span class="mono" data-note="Replace with original HH logo">HH</span><span>DETAILED BY HH</span></a>
+  <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul id="links">
+    <li><a href="#top">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">The Process</a></li>
+    <li><a href="#work">Our Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="btn line nav-cta">Enquire now</a>
+</nav>
+
+<main>
+<header class="hero" id="top">
+  <figure class="ph" data-slot="Hero photograph: customer vehicle, dark setting"></figure>
+  <div class="hero-in wrap">
+    <h1><span><i>Precision.</i></span><span><i>Perfection.</i></span><span><i>Protection.</i></span></h1>
+    <p>Professional car detailing with a focus on precision, care and every finishing detail.</p>
+    <div class="ctas"><a class="btn fill" href="#contact">Enquire now</a><a class="btn line" href="#work">Explore the work</a></div>
+  </div>
+</header>
+
+<section class="svc" id="services">
+  <div class="wrap">
+    <span class="lbl">The services</span>
+    <h2>The art is in every detail.</h2>
+    <div class="sg">
+      <article class="s1"><figure class="ph" data-slot="Snow foam / shampoo wash"></figure><h3>Exterior detailing</h3><p>Washing, snow foam, shampoo application and vehicle cleaning.</p></article>
+      <article class="s2"><figure class="ph" data-slot="Wheel and alloy close-up"></figure><h3>Wheel &amp; alloy care</h3><p>Wheel cleaning, brushes and product application.</p></article>
+      <article class="s3"><figure class="ph" data-slot="Interior refresh"></figure><h3>Interior refresh</h3><p>Interior cleaning and refresh.</p></article>
+      <article class="s4"><figure class="ph" data-slot="Products and finish"></figure><h3>Detailing process &amp; finish</h3><p>The care, products and process behind a clean finished vehicle.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="proc" id="process">
+  <div class="wrap">
+    <span class="lbl">Behind the detail</span>
+    <h2>Every detail has a process.</h2>
+    <p class="intro">The satisfying part is the work itself. Foam, shampoo, brushes and microfibre, from start to finish.</p>
+  </div>
+  <div class="strip" tabindex="0" aria-label="Process film strip, scroll horizontally">
+    <div class="fr"><figure class="ph" data-slot="Video: snow foam"></figure><span>Snow foam</span></div>
+    <div class="fr"><figure class="ph" data-slot="Video: shampoo wash"></figure><span>Shampoo</span></div>
+    <div class="fr"><figure class="ph" data-slot="Video: bucket filling"></figure><span>Bucket fill</span></div>
+    <div class="fr"><figure class="ph" data-slot="Video: wheel cleaning"></figure><span>Wheels</span></div>
+    <div class="fr"><figure class="ph" data-slot="Video: pressure washing"></figure><span>Pressure wash</span></div>
+    <div class="fr"><figure class="ph" data-slot="Video: brushes close-up"></figure><span>Brushes</span></div>
+    <div class="fr"><figure class="ph" data-slot="Video: interior refresh"></figure><span>Interior</span></div>
+  </div>
+  <p class="hint">Scroll the strip</p>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <span class="lbl">The portfolio</span>
+    <h2>The finished standard.</h2>
+    <div class="wg">
+      <figure class="w1"><div class="ph" data-slot="Featured finished vehicle"></div><figcaption>Exterior finish</figcaption></figure>
+      <figure class="w2"><div class="ph" data-slot="Wheel detail"></div><figcaption>Wheels</figcaption></figure>
+      <figure class="w3"><div class="ph" data-slot="Full-width: customer vehicle"></div></figure>
+      <figure class="w4"><div class="ph" data-slot="Interior result"></div><figcaption>Interior</figcaption></figure>
+      <figure class="w5"><div class="ph" data-slot="Exterior result"></div><figcaption>Exterior</figcaption></figure>
+      <div class="ba">
+        <div class="ph" data-slot="Before (real photo only)"></div>
+        <div class="ph" data-slot="After (same vehicle)"></div>
+        <p>Only add a before and after when both photographs are of the same vehicle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap ab">
+    <figure class="ph" data-slot="Portrait of Harry Hallam"></figure>
+    <div>
+      <span class="lbl">Detailed by HH</span>
+      <h2>Personal attention. Professional detailing.</h2>
+      <div class="pts">
+        <div><h3>Precision</h3><p>A focus on attention to detail.</p></div>
+        <div><h3>Professional care</h3><p>Professional car detailing, founded and run by Harry Hallam.</p></div>
+        <div><h3 class="ins">Fully insured</h3><p>Stated on the Detailed by HH profile.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="enq" id="contact">
+  <div class="wrap">
+    <h2>Let’s give your vehicle the attention it deserves.</h2>
+    <p>Looking for professional car detailing? Get in touch with Harry to discuss your vehicle and detailing requirements.</p>
+    <div class="ctas">
+      <a class="btn fill" href="https://www.instagram.com/detailedbyhh/" target="_blank" rel="noopener">Get in touch</a>
+      <a class="btn line" href="https://www.instagram.com/detailedbyhh/" target="_blank" rel="noopener">Visit Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a href="#top" class="logo"><span class="mono">HH</span><span>DETAILED BY HH</span></a>
+        <p>Precision. Perfection. Protection. Professional car detailing, UK.</p>
+      </div>
+      <ul><li><a href="#services">Exterior detailing</a></li><li><a href="#services">Wheel &amp; alloy care</a></li><li><a href="#services">Interior refresh</a></li><li><a href="#process">Process &amp; finish</a></li></ul>
+      <ul>
+        <li><a href="https://www.instagram.com/detailedbyhh/" target="_blank" rel="noopener">@detailedbyhh</a></li>
+        <li><a href="https://www.instagram.com/harry_hallam11/" target="_blank" rel="noopener">Harry Hallam</a></li>
+        <li><a href="#contact">Enquire now</a></li>
+      </ul>
+    </div>
+    <p class="copy">© 2026 Detailed by HH. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const b=document.querySelector('.menu'),l=document.getElementById('links');
+b.addEventListener('click',()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
+l.addEventListener('click',e=>{if(e.target.tagName==='A'){l.classList.remove('open');b.setAttribute('aria-expanded',false);b.textContent='Menu'}});
+</script>
+</body>
+</html>

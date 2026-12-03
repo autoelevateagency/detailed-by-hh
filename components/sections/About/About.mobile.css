@@ -1,0 +1,52 @@
+@media (max-width: 640px) {
+  .about {
+    background: var(--obs);
+    padding: var(--section-pad-y) 0;
+    position: relative;
+  }
+
+  .ab {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 6vw, 7rem);
+    align-items: center;
+  }
+
+  .ab .ph {
+    aspect-ratio: 1 / 1;
+    max-width: 420px;
+  }
+
+  .about h2 {
+    font-weight: 800;
+    font-size: clamp(2rem, 5.2vw, 4.8rem);
+    margin: 1.2rem 0 3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .pts div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    align-items: baseline;
+    border-top: 1px solid rgba(191, 195, 200, 0.3);
+    padding: 1.2rem 0;
+  }
+
+  .pts h3 {
+    font-weight: 500;
+    font-size: 1.3rem;
+    min-width: 11ch;
+    letter-spacing: 0.04em;
+  }
+
+  .pts p {
+    color: var(--cool);
+    font-weight: 300;
+    font-size: 0.95rem;
+  }
+
+  .pts .ins {
+    color: var(--white);
+  }
+}

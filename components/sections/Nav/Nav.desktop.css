@@ -1,0 +1,40 @@
+@media (min-width: 641px) {
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(1rem + env(safe-area-inset-top, 0px)) var(--wrap-pad) 1rem;
+    background: linear-gradient(var(--obs), rgba(8, 9, 11, 0));
+  }
+
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  nav a {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  nav ul a:hover {
+    color: var(--plat);
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .nav-cta {
+    display: inline-block;
+  }
+}
