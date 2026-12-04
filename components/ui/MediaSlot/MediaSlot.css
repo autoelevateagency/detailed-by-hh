@@ -5,19 +5,13 @@
   margin: 0;
 }
 
-.ph::after {
-  content: attr(data-slot);
-  position: absolute;
-  left: 0.9rem;
-  bottom: 0.8rem;
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(191, 195, 200, 0.55);
+.ph--media {
+  background: var(--obs);
 }
 
 .ph img,
-.ph video {
+.ph video,
+.ph__video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -27,13 +21,19 @@
 }
 
 .ph:hover img,
-.ph:hover video {
+.ph:hover video,
+.ph:hover .ph__video {
   transform: scale(1.04);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ph img,
-  .ph video {
+  .ph video,
+  .ph__video {
     transition: none;
+  }
+
+  .ph__video {
+    display: none;
   }
 }

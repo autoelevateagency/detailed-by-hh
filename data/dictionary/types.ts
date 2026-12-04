@@ -16,27 +16,37 @@ export type Dictionary = {
     home: string;
     services: string;
     process: string;
-    work: string;
+    testimonials: string;
     about: string;
     contact: string;
     enquire: string;
   };
   hero: {
+    brand: string;
     line1: string;
     line2: string;
     line3: string;
     body: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    mediaSlot: string;
+    scroll: string;
+    mediaAlt: string;
   };
   services: {
     label: string;
     title: string;
+    intro: string;
+    fromLabel: string;
+    note: string;
+    cta: string;
     items: Array<{
+      index: string;
       title: string;
       body: string;
-      mediaSlot: string;
+      price: string;
+      features: string[];
+      featured?: boolean;
+      badge?: string;
     }>;
   };
   process: {
@@ -47,33 +57,26 @@ export type Dictionary = {
     hint: string;
     frames: Array<{
       label: string;
-      mediaSlot: string;
+      mediaAlt: string;
     }>;
   };
-  work: {
+  testimonials: {
     label: string;
     title: string;
-    captions: {
-      exteriorFinish: string;
-      wheels: string;
-      interior: string;
-      exterior: string;
-    };
-    slots: {
-      featured: string;
-      wheel: string;
-      fullWidth: string;
-      interior: string;
-      exterior: string;
-      before: string;
-      after: string;
-    };
-    beforeAfterNote: string;
+    intro: string;
+    prev: string;
+    next: string;
+    items: Array<{
+      quote: string;
+      name: string;
+      detail: string;
+      service: string;
+    }>;
   };
   about: {
     label: string;
     title: string;
-    mediaSlot: string;
+    mediaAlt: string;
     points: Array<{
       title: string;
       body: string;

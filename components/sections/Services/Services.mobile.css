@@ -9,68 +9,174 @@
     color: var(--muted-label);
   }
 
+  .svc-head {
+    margin-bottom: 2.5rem;
+  }
+
   .svc h2 {
     font-weight: 800;
-    font-size: clamp(2.2rem, 6vw, 5.5rem);
+    font-size: clamp(2.2rem, 10vw, 3.4rem);
     max-width: 12ch;
-    margin: 1.2rem 0 clamp(3rem, 7vw, 6rem);
+    margin: 1.2rem 0 1.2rem;
     letter-spacing: -0.02em;
   }
 
-  .sg {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: clamp(1.5rem, 3vw, 3rem);
-    align-items: start;
-  }
-
-  .sg h3 {
-    font-weight: 300;
-    font-size: clamp(1.6rem, 3.4vw, 3.2rem);
-    letter-spacing: -0.01em;
-    margin: 1.1rem 0 0.5rem;
-  }
-
-  .sg p {
-    font-size: 0.95rem;
+  .svc-intro {
+    max-width: 38ch;
     color: #44474b;
-    max-width: 34ch;
+    font-weight: 300;
+    font-size: 1rem;
   }
 
-  .sg article {
-    border-top: 1px solid var(--plat);
-    padding-top: 1.1rem;
-    grid-column: 1 / 13 !important;
-    margin-top: 0 !important;
+  .svc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid rgba(37, 39, 42, 0.18);
   }
 
-  .s1 h3 {
+  .svc-item {
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.7rem 0;
+    border-bottom: 1px solid rgba(37, 39, 42, 0.18);
+  }
+
+  .svc-item__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .svc-item__index {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #5b5f64;
+  }
+
+  .svc-item__badge {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--plat);
+    border: 1px solid rgba(191, 195, 200, 0.45);
+    padding: 0.4rem 0.65rem;
+  }
+
+  .svc-item__main {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .svc-item__copy h3 {
     font-weight: 800;
-    font-size: clamp(2rem, 5vw, 4.6rem);
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.65rem;
   }
 
-  .s1 .ph,
-  .s2 .ph {
-    aspect-ratio: 4 / 3;
+  .svc-item__copy > p {
+    color: #44474b;
+    font-size: 0.95rem;
+    margin-bottom: 1.1rem;
   }
 
-  .s3 .ph {
-    aspect-ratio: 1 / 1;
+  .svc-item__features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
   }
 
-  .s4 {
+  .svc-item__features li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.82rem;
+    color: #3d4044;
+  }
+
+  .svc-item__features li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: var(--plat);
+  }
+
+  .svc-item__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem 1rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid rgba(37, 39, 42, 0.12);
+  }
+
+  .svc-item__from {
+    width: 100%;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #5b5f64;
+  }
+
+  .svc-item__price strong {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 2.2rem;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .svc-item__cta {
+    border-color: var(--obs);
+  }
+
+  .svc-item__cta:hover {
     background: var(--obs);
     color: var(--white);
-    padding: 2rem !important;
-    border: 0 !important;
   }
 
-  .s4 p {
+  .svc-item--featured {
+    background: var(--obs);
+    color: var(--white);
+    margin-inline: calc(-1 * var(--wrap-pad));
+    padding-inline: var(--wrap-pad);
+    border-bottom-color: transparent;
+  }
+
+  .svc-item--featured .svc-item__index,
+  .svc-item--featured .svc-item__from,
+  .svc-item--featured .svc-item__copy > p,
+  .svc-item--featured .svc-item__features li {
     color: var(--cool);
   }
 
-  .s4 .ph {
-    aspect-ratio: 16 / 9;
-    margin-bottom: 1rem;
+  .svc-item--featured .svc-item__price {
+    border-top-color: rgba(191, 195, 200, 0.2);
+  }
+
+  .svc-item--featured .svc-item__cta {
+    border-color: var(--plat);
+    color: var(--white);
+  }
+
+  .svc-item--featured .svc-item__cta:hover {
+    background: var(--plat);
+    color: var(--obs);
+  }
+
+  .svc-note {
+    margin-top: 1.8rem;
+    font-size: 0.8rem;
+    color: #5b5f64;
   }
 }

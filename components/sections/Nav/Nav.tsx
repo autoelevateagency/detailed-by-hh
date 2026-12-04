@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useLocale } from "@/context/LocaleContext";
 import { SECTION_IDS } from "@/lib/constants";
@@ -8,9 +8,16 @@ import { SECTION_IDS } from "@/lib/constants";
 import "./Nav.desktop.css";
 import "./Nav.mobile.css";
 
+const DESKTOP_MQ = "(min-width: 821px)";
+const TOP_SHOW_OFFSET = 24;
+const DIRECTION_DELTA = 6;
+
 export const Nav = (): React.ReactElement => {
   const { dictionary } = useLocale();
   const [isOpen, setIsOpen] = useState(false);
+  const [isSolid, setIsSolid] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollY = useRef(0);
   const { brand, nav } = dictionary;
 
   const closeMenu = (): void => {
@@ -21,8 +28,69 @@ export const Nav = (): React.ReactElement => {
     setIsOpen((open) => !open);
   };
 
+  useEffect(() => {
+    const media = window.matchMedia(DESKTOP_MQ);
+    const onChange = (): void => {
+      if (media.matches) {
+        setIsOpen(false);
+      }
+    };
+
+    onChange();
+    media.addEventListener("change", onChange);
+    return () => {
+      media.removeEventListener("change", onChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    const onScroll = (): void => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollY.current;
+
+      setIsSolid(currentY > TOP_SHOW_OFFSET);
+
+      if (currentY <= TOP_SHOW_OFFSET) {
+        setIsHidden(false);
+      } else if (Math.abs(delta) >= DIRECTION_DELTA) {
+        setIsHidden(delta > 0);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen) {
+      setIsHidden(false);
+    }
+  }, [isOpen]);
+
+  const navClassName = [
+    isSolid && !isOpen ? "nav-solid" : "",
+    isOpen ? "nav-open" : "",
+    isHidden && !isOpen ? "nav-hidden" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <nav aria-label="Main">
+    <nav aria-label="Main" className={navClassName || undefined}>
       <a
         href={`#${SECTION_IDS.top}`}
         className="logo"
@@ -58,8 +126,8 @@ export const Nav = (): React.ReactElement => {
           </a>
         </li>
         <li>
-          <a href={`#${SECTION_IDS.work}`} onClick={closeMenu}>
-            {nav.work}
+          <a href={`#${SECTION_IDS.testimonials}`} onClick={closeMenu}>
+            {nav.testimonials}
           </a>
         </li>
         <li>

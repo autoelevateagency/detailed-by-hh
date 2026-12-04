@@ -1,4 +1,4 @@
-@media (max-width: 640px) {
+@media (max-width: 820px) {
   nav {
     position: fixed;
     top: 0;
@@ -8,8 +8,38 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     padding: calc(1rem + env(safe-area-inset-top, 0px)) var(--wrap-pad) 1rem;
     background: linear-gradient(var(--obs), rgba(8, 9, 11, 0));
+    transform: translate3d(0, 0, 0);
+    transition:
+      background 0.25s ease,
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  nav.nav-solid {
+    background: rgba(8, 9, 11, 0.94);
+    backdrop-filter: blur(10px);
+  }
+
+  nav.nav-hidden {
+    transform: translate3d(0, calc(-100% - 0.5rem), 0);
+    pointer-events: none;
+  }
+
+  nav.nav-open {
+    inset: 0;
+    height: 100svh;
+    align-items: flex-start;
+    background: var(--obs);
+    backdrop-filter: none;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  nav .logo {
+    position: relative;
+    z-index: 70;
   }
 
   nav a {
@@ -17,20 +47,25 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     transition: color 0.3s;
+    white-space: nowrap;
   }
 
   nav ul {
-    position: fixed;
+    position: absolute;
     inset: 0;
     background: var(--obs);
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 1.6rem;
+    gap: clamp(1.1rem, 4vh, 1.8rem);
     display: none;
     z-index: 60;
     list-style: none;
-    padding: 0;
+    margin: 0;
+    padding: calc(5.5rem + env(safe-area-inset-top, 0px)) var(--wrap-pad)
+      calc(2.5rem + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   nav ul.open {
@@ -38,13 +73,15 @@
   }
 
   nav ul a {
-    font-size: 1.1rem;
+    font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+    letter-spacing: 0.22em;
   }
 
   .menu {
     display: block;
     position: relative;
     z-index: 70;
+    flex-shrink: 0;
     background: none;
     border: 0;
     color: var(--white);
@@ -53,9 +90,24 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     cursor: pointer;
+    white-space: nowrap;
   }
 
   .nav-cta {
     display: none;
+  }
+
+  @media (max-width: 360px) {
+    .logo > span:last-child {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   }
 }

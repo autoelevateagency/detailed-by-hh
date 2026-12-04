@@ -1,0 +1,220 @@
+@media (min-width: 821px) {
+  .tstm {
+    background: var(--obs);
+    color: var(--white);
+    padding: var(--section-pad-y) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tstm::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        55% 45% at 85% 20%,
+        rgba(191, 195, 200, 0.08),
+        transparent 70%
+      ),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 30%);
+  }
+
+  .tstm .wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tstm .lbl {
+    color: var(--plat);
+  }
+
+  .tstm-head {
+    max-width: 40rem;
+    margin-bottom: clamp(3rem, 7vw, 5rem);
+  }
+
+  .tstm h2 {
+    font-weight: 800;
+    font-size: clamp(2.2rem, 5.5vw, 5rem);
+    max-width: 12ch;
+    margin: 1.2rem 0 1.3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .tstm-intro {
+    max-width: 38ch;
+    color: var(--cool);
+    font-weight: 300;
+    font-size: 1.05rem;
+  }
+
+  .tstm-stage {
+    position: relative;
+    max-width: 58rem;
+    padding: clamp(2.5rem, 5vw, 4rem) 0 0;
+    border-top: 1px solid rgba(191, 195, 200, 0.22);
+  }
+
+  .tstm-quote-mark {
+    position: absolute;
+    top: clamp(1.4rem, 3vw, 2.2rem);
+    left: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(5rem, 10vw, 9rem);
+    line-height: 0.8;
+    color: rgba(191, 195, 200, 0.14);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .tstm-viewport {
+    position: relative;
+    min-height: 18rem;
+  }
+
+  .tstm-slide {
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    inset: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0.55s;
+  }
+
+  .tstm-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+    transform: none;
+  }
+
+  .tstm-quote {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-size: clamp(1.55rem, 2.8vw, 2.55rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    max-width: 18ch;
+    color: var(--white);
+  }
+
+  .tstm-meta {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(191, 195, 200, 0.2);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .tstm-name {
+    display: block;
+    font-style: normal;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .tstm-detail {
+    display: block;
+    margin-top: 0.45rem;
+    color: var(--cool);
+    font-size: 0.9rem;
+    font-weight: 300;
+  }
+
+  .tstm-service {
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--plat);
+    white-space: nowrap;
+  }
+
+  .tstm-controls {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .tstm-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 12rem;
+    color: var(--plat);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+  }
+
+  .tstm-progress__track {
+    position: relative;
+    width: 7rem;
+    height: 1px;
+    background: rgba(191, 195, 200, 0.25);
+    overflow: hidden;
+  }
+
+  .tstm-progress__fill {
+    display: block;
+    height: 100%;
+    background: var(--plat);
+    transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .tstm-nav {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .tstm-btn {
+    width: 3.1rem;
+    height: 3.1rem;
+    border: 1px solid rgba(191, 195, 200, 0.45);
+    background: transparent;
+    color: var(--white);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+
+  .tstm-btn:hover {
+    background: var(--plat);
+    border-color: var(--plat);
+    color: var(--obs);
+  }
+
+  .tstm-dots {
+    display: none;
+  }
+
+  .tstm-active-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tstm-slide {
+    transition: none;
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Reveal } from "@/components/ui/Reveal/Reveal";
 import { useLocale } from "@/context/LocaleContext";
 import { SECTION_IDS, SOCIAL_LINKS } from "@/lib/constants";
 
@@ -13,9 +14,11 @@ export const Enquiry = (): React.ReactElement => {
   return (
     <section className="enq" id={SECTION_IDS.contact}>
       <div className="wrap">
-        <h2>{enquiry.title}</h2>
-        <p>{enquiry.body}</p>
-        <div className="ctas">
+        <Reveal>
+          <h2>{enquiry.title}</h2>
+          <p>{enquiry.body}</p>
+        </Reveal>
+        <Reveal className="ctas" delay={140}>
           <a
             className="btn fill"
             href={SOCIAL_LINKS.brandInstagram}
@@ -32,7 +35,7 @@ export const Enquiry = (): React.ReactElement => {
           >
             {enquiry.ctaSecondary}
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

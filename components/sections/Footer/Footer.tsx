@@ -1,5 +1,6 @@
 "use client";
 
+import { Reveal } from "@/components/ui/Reveal/Reveal";
 import { useLocale } from "@/context/LocaleContext";
 import { SECTION_IDS, SOCIAL_LINKS } from "@/lib/constants";
 
@@ -13,7 +14,7 @@ export const Footer = (): React.ReactElement => {
   return (
     <footer>
       <div className="wrap">
-        <div className="ft">
+        <Reveal className="ft" variant="fade">
           <div>
             <a href={`#${SECTION_IDS.top}`} className="logo">
               <span className="mono">{brand.short}</span>
@@ -58,8 +59,10 @@ export const Footer = (): React.ReactElement => {
               <a href={`#${SECTION_IDS.contact}`}>{footer.links.enquire}</a>
             </li>
           </ul>
-        </div>
-        <p className="copy">{footer.copy}</p>
+        </Reveal>
+        <Reveal as="p" className="copy" delay={120}>
+          {footer.copy}
+        </Reveal>
       </div>
     </footer>
   );

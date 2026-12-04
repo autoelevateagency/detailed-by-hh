@@ -11,6 +11,6 @@
   --font-body: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
   --wrap-pad: clamp(1.25rem, 5vw, 5rem);
   --section-pad-y: clamp(5rem, 12vw, 10rem);
-  --desktop-min: 641px;
-  --mobile-max: 640px;
+  --desktop-min: 821px;
+  --mobile-max: 820px;
 }

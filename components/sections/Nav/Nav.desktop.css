@@ -1,4 +1,4 @@
-@media (min-width: 641px) {
+@media (min-width: 821px) {
   nav {
     position: fixed;
     top: 0;
@@ -8,15 +8,33 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     padding: calc(1rem + env(safe-area-inset-top, 0px)) var(--wrap-pad) 1rem;
     background: linear-gradient(var(--obs), rgba(8, 9, 11, 0));
+    transform: translate3d(0, 0, 0);
+    transition:
+      background 0.25s ease,
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  nav.nav-solid {
+    background: rgba(8, 9, 11, 0.94);
+    backdrop-filter: blur(10px);
+  }
+
+  nav.nav-hidden {
+    transform: translate3d(0, calc(-100% - 0.5rem), 0);
+    pointer-events: none;
   }
 
   nav ul {
     display: flex;
-    gap: 2rem;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2rem);
     list-style: none;
     padding: 0;
+    margin: 0 1rem;
   }
 
   nav a {
@@ -24,6 +42,7 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     transition: color 0.3s;
+    white-space: nowrap;
   }
 
   nav ul a:hover {
@@ -36,5 +55,7 @@
 
   .nav-cta {
     display: inline-block;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
